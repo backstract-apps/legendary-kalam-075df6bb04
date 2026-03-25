@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: legendary-kalam-075df6bb04-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-97857d-coll-36efa49470bd40eca1dfd0b27e72831e/ # e.g. /infallible-naveen-... legendary-kalam-075df6bb04/
+  scaleTargetRef:
+    name: legendary-kalam-075df6bb04-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: legendary-kalam-075df6bb04-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
